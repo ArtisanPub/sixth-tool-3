@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool 3: Master Supplement Synergy & Timing Matrix</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0b0f17',
+                        cardbg: '#131924',
+                        cardborder: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .card-box { border: 1px solid #cbd5e1 !important; background: white !important; color: black !important; box-shadow: none !important; }
+            .editable-text { border: none !important; color: black !important; }
+            table { width: 100% !important; border-collapse: collapse !important; }
+            th, td { border: 1px solid #cbd5e1 !important; color: black !important; padding: 6px !important; }
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-100 min-h-screen font-sans antialiased selection:bg-purple-500 selection:text-white transition-colors duration-200">
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- Header Banner -->
+        <header class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-700 via-indigo-600 to-amber-600 p-6 sm:p-7 shadow-2xl mb-6 border border-white/10">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="p-3 bg-black/20 rounded-xl backdrop-blur-sm border border-white/10 text-purple-200">
+                        <i data-lucide="pill" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            TOOL 3: Master Supplement Synergy & Timing Matrix
+                        </h1>
+                        <p class="text-purple-100/90 text-sm mt-1 max-w-2xl font-medium">
+                            Synchronize natural integrative compounds with active treatment cycles to maximize cellular protection and avoid therapeutic interference.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 no-print self-start md:self-center">
+                    <button id="themeToggle" class="flex items-center gap-2 bg-slate-900/60 hover:bg-slate-900/80 backdrop-blur-md text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/20 transition-all shadow-lg">
+                        <i data-lucide="sun" class="w-4 h-4 text-amber-300"></i>
+                        <span id="themeLabel">Light Mode</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Safety Warning Banner -->
+        <div class="p-4 bg-rose-950/60 border border-rose-800/80 rounded-2xl mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs shadow-lg">
+            <div class="p-2 bg-rose-500/20 text-rose-400 rounded-lg shrink-0">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            </div>
+            <div class="flex-1">
+                <strong class="text-rose-300 font-bold uppercase tracking-wider block sm:inline">Mandatory Clinical Safety Warning:</strong>
+                <span class="text-rose-100/90 ml-0 sm:ml-1">Always cross-reference this matrix with your prescribing oncologist and integrative pharmacist. Do not introduce new compounds without checking liver (hepatic) and kidney (renal) function panels.</span>
+            </div>
+        </div>
+
+        <!-- Main Dashboard 2-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- LEFT COLUMN: Timing Window Flow & Filters (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Supplement Timing Windows Visual Flow -->
+                <div class="bg-cardbg border border-cardborder rounded-2xl p-6 shadow-xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h2 class="text-xs font-extrabold tracking-wider uppercase text-slate-400 flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-purple-400"></i>
+                            Supplement Timing Windows
+                        </h2>
+                        <span class="text-[10px] font-mono bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded border border-purple-500/20">
+                            3-Phase Protocol
+                        </span>
+                    </div>
+
+                    <!-- Flow Diagram Cards -->
+                    <div class="space-y-3">
+                        <!-- Phase 1 -->
+                        <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/50 relative">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-rose-400 flex items-center gap-1.5">
+                                    <i data-lucide="flame" class="w-3.5 h-3.5"></i> PHASE 1: Active Infusion / Radiation Day
+                                </span>
+                                <span class="text-[9px] font-bold uppercase bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded">Strict Holds</span>
+                            </div>
+                            <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                                <li><strong class="text-rose-300">HOLD</strong> high-dose antioxidants (CoQ10, Vit C/E)</li>
+                                <li>Continue L-Glutamine swish (topical/mucosal protection)</li>
+                                <li>Maintain baseline Vitamin D3</li>
+                            </ul>
+                        </div>
+
+                        <!-- Direction Arrow -->
+                        <div class="text-center text-slate-600 my-1">
+                            <i data-lucide="arrow-down" class="w-4 h-4 mx-auto text-purple-400"></i>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-800/50 relative">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> PHASE 2: Recovery Window (Days 2–12)
+                                </span>
+                                <span class="text-[9px] font-bold uppercase bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">Ramp-Up</span>
+                            </div>
+                            <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                                <li>Introduce mitochondrial support (CoQ10, ALCAR, R-ALA)</li>
+                                <li>Ramp up Anti-inflammatory compounds (Curcumin)</li>
+                                <li>Support mucosal healing</li>
+                            </ul>
+                        </div>
+
+                        <!-- Direction Arrow -->
+                        <div class="text-center text-slate-600 my-1">
+                            <i data-lucide="arrow-down" class="w-4 h-4 mx-auto text-purple-400"></i>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-800/50 relative">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> PHASE 3: Off-Cycle Maintenance
+                                </span>
+                                <span class="text-[9px] font-bold uppercase bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">Daily Terrain</span>
+                            </div>
+                            <ul class="text-[11px] text-slate-300 space-y-1 list-disc list-inside">
+                                <li>Daily immune & gut support (Beta-glucans, Probiotics)</li>
+                                <li>Sustain anti-inflammatory and cellular signaling modulation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Filter Control Dropdown -->
+                    <div class="pt-2 border-t border-slate-800">
+                        <label class="block text-xs font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="filter" class="w-3.5 h-3.5 text-purple-400"></i> Filter Matrix by Timing Phase
+                        </label>
+                        <select id="phaseSelect" onchange="filterSupplementTable(this.value)" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-3 focus:ring-2 focus:ring-purple-500 focus:outline-none transition-all font-medium">
+                            <option value="all">Show All Compounds (Complete Matrix)</option>
+                            <option value="infusion">Phase 1: Active Infusion / Radiation Day</option>
+                            <option value="recovery">Phase 2: Recovery Window (Days 2–12)</option>
+                            <option value="maintenance">Phase 3: Off-Cycle Maintenance</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="space-y-2 pt-2">
+                        <button onclick="copyTableMarkdown()" class="w-full flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-lg shadow-purple-900/20 transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copy Matrix (Notion / Markdown)</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addSupplementRow()" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2.5 px-3 rounded-xl border border-slate-700 transition-all">
+                                <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Add Compound</span>
+                            </button>
+                            <button onclick="window.print()" class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2.5 px-3 rounded-xl border border-slate-700 transition-all">
+                                <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span>Print Matrix</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 bg-cardbg border border-cardborder rounded-2xl flex flex-col md:flex-row items-center md:items-start gap-5">
+    <!-- Image on the Left -->
+    <div class="shrink-0 w-full md:w-32 h-50 rounded-xl overflow-hidden bg-slate-800">
+        <a href="https://payhip.com/b/u0x3h" target="_blank"><img 
+            src="img/cover.jpg" 
+            alt="Clinical Briefing" 
+            class="w-full h-full object-cover"
+        /></a>
+    </div>
+
+    <!-- Content on the Right -->
+    <div class="flex-1 flex flex-col items-start justify-between">
+        <!-- Headline -->
+        <h3 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-2 flex items-center gap-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+            Sixth Stage - Or How I Beat Cancer
+        </h3>
+
+        <!-- Body Text -->
+        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            As an M.D. and cancer survivor himself, James L. Andersen bridges the critical gap between standard oncology and host terrain optimization — providing a practical, science-backed blueprint to help patients take control of their protocol, and rebuild systemic health.
+        </p>
+
+        <!-- Button -->
+        <a href="https://payhip.com/b/u0x3h" target="_blank"><button type="button" class="px-4 py-2 bg-emerald-400 hover:bg-emerald-500 text-slate-900 text-xs font-bold rounded-lg transition-colors">
+    GET THE EBOOK
+</button></a>
+    </div>
+</div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Matrix Table & Actions (7 Cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Metric Stats Cards Header -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-cardbg border border-cardborder rounded-xl p-3.5 text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Compounds</span>
+                        <span id="metricCount" class="text-xl font-extrabold text-purple-400 mt-1 block">7 Compounds</span>
+                    </div>
+                    <div class="bg-cardbg border border-cardborder rounded-xl p-3.5 text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Infusion Holds</span>
+                        <span class="text-xl font-extrabold text-rose-400 mt-1 block">2 Active Holds</span>
+                    </div>
+                    <div class="bg-cardbg border border-cardborder rounded-xl p-3.5 text-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Synergy Target</span>
+                        <span class="text-xl font-extrabold text-emerald-400 mt-1 block">Zero Interference</span>
+                    </div>
+                </div>
+
+                <!-- Section Title Banner -->
+                <div class="bg-cardbg border border-cardborder rounded-2xl p-5 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <div>
+                            <span class="text-[10px] font-bold tracking-wider uppercase text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                                Clinical Matrix
+                            </span>
+                            <h3 class="text-base font-bold text-slate-100 mt-1">Master Supplement Synergy & Timing Matrix</h3>
+                        </div>
+                        <span class="text-xs text-slate-400 hidden sm:inline">Editable Fields</span>
+                    </div>
+
+                    <!-- Scrollable Table Wrapper -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300 border-collapse min-w-[650px]">
+                            <thead>
+                                <tr class="bg-slate-900/80 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-b border-slate-800">
+                                    <th class="p-2.5">Compound</th>
+                                    <th class="p-2.5">Objective</th>
+                                    <th class="p-2.5">Dosing & Form</th>
+                                    <th class="p-2.5">Timing Protocol</th>
+                                    <th class="p-2.5">Contraindications / Clearance</th>
+                                    <th class="p-2.5 text-right no-print"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="supplementTableBody" class="divide-y divide-slate-800/60">
+
+                                <!-- Compound 1 -->
+                                <tr data-phase="recovery maintenance" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">Ubiquinol (CoQ10)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Mitochondrial Protection</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">200–400 mg/day (Liposomal)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Take with morning fat. <strong class="text-rose-400">HOLD</strong> on active radiation & ROS-chemo days.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Pause 24h prior to Doxorubicin/Platinum infusions; resume 48h post.</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Compound 2 -->
+                                <tr data-phase="infusion recovery maintenance" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">Acetyl-L-Carnitine (ALCAR)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Peripheral Neuropathy (CIPN) Defense</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">1,000–3,000 mg/day (Split)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Take with breakfast and lunch.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Safe with most regimens; monitor if thyroid sensitivity exists.</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Compound 3 -->
+                                <tr data-phase="recovery maintenance" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">R-Alpha Lipoic Acid (R-ALA)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Mitochondrial / CIPN Support</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">300–600 mg/day (Na-R-ALA)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Take 30 mins prior to meals. <strong class="text-rose-400">HOLD</strong> on infusion days.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Resume 48h post-chemotherapy cycle.</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Compound 4 -->
+                                <tr data-phase="infusion recovery" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">L-Glutamine</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Mucositis & Gut Barrier</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">10–30 g/day (Powder)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Oral Swish & Swallow: 3x daily during active mucositis.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Short-term use during mucosal injury. Hold if using glutamine antagonists.</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Compound 5 -->
+                                <tr data-phase="maintenance recovery" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">Beta-1,3/1,6-Glucan</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">NK Cell & Immune Support</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">500–1,000 mg/day (Extract)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Take on an empty stomach upon waking.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Safe continuously throughout most chemo and immunotherapy regimens.</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Compound 6 -->
+                                <tr data-phase="recovery maintenance" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">Bio-Enhanced Curcumin</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Systemic Inflammation</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">1,000–2,000 mg/day (Phytosome)</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Take with meals containing fat.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Pause 7 days prior to elective surgery (mild anti-platelet effect).</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Compound 7 -->
+                                <tr data-phase="infusion recovery maintenance" class="hover:bg-slate-900/40 transition-colors">
+                                    <td contenteditable="true" class="p-2.5 font-bold text-slate-100">Vitamin D3 + K2</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Immunomodulation</td>
+                                    <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">5,000–10,000 IU D3 / 100 mcg K2</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-300">Take with largest meal of the day.</td>
+                                    <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Adjust dose based on regular 25(OH)D serum blood testing.</td>
+                                    <td class="p-2.5 text-right no-print">
+                                        <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Strategic Clinical Takeaway Box -->
+                <div class="bg-cardbg border border-cardborder rounded-2xl p-5 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-200 flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+                        Integrative Timing Synergy Principle:
+                    </h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Chemotherapy mechanisms rely on producing cytotoxic Reactive Oxygen Species (ROS) to damage tumor DNA. High-dose systemic antioxidants taken during active infusion windows can quench ROS and diminish therapeutic efficacy. Pausing antioxidants 24h prior and resuming 48h post-treatment preserves maximum drug efficacy while accelerating subsequent tissue recovery.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-purple-600 text-white font-medium text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 border border-purple-400/30">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span id="toastMsg">Copied!</span>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        lucide.createIcons();
+
+        // Theme Switcher
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeLabel = document.getElementById('themeLabel');
+        const html = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                document.body.classList.replace('bg-darkbg', 'bg-slate-100');
+                document.body.classList.replace('text-slate-100', 'text-slate-900');
+                themeLabel.textContent = 'Dark Mode';
+            } else {
+                html.classList.add('dark');
+                document.body.classList.replace('bg-slate-100', 'bg-darkbg');
+                document.body.classList.replace('text-slate-900', 'text-slate-100');
+                themeLabel.textContent = 'Light Mode';
+            }
+        });
+
+        // Filter Table by Phase
+        function filterSupplementTable(phase) {
+            const rows = document.querySelectorAll('#supplementTableBody tr');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const phases = row.getAttribute('data-phase') || '';
+                if (phase === 'all' || phases.includes(phase)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            document.getElementById('metricCount').innerText = `${visibleCount} Compounds`;
+        }
+
+        // Add Dynamic Row
+        function addSupplementRow() {
+            const tbody = document.getElementById('supplementTableBody');
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-phase', 'infusion recovery maintenance');
+            tr.className = 'hover:bg-slate-900/40 transition-colors';
+            
+            tr.innerHTML = `
+                <td contenteditable="true" class="p-2.5 font-bold text-slate-100">New Compound</td>
+                <td contenteditable="true" class="p-2.5 text-slate-300">Primary Objective</td>
+                <td contenteditable="true" class="p-2.5 text-purple-300 font-mono">Dosing / Form</td>
+                <td contenteditable="true" class="p-2.5 text-slate-300">Timing Protocol</td>
+                <td contenteditable="true" class="p-2.5 text-slate-400 text-[11px]">Contraindications</td>
+                <td class="p-2.5 text-right no-print">
+                    <button onclick="this.closest('tr').remove(); updateCompoundCount();" class="text-slate-500 hover:text-rose-400 p-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+            lucide.createIcons();
+            updateCompoundCount();
+            showToast('New compound added!');
+        }
+
+        function updateCompoundCount() {
+            const count = document.querySelectorAll('#supplementTableBody tr').length;
+            document.getElementById('metricCount').innerText = `${count} Compounds`;
+        }
+
+        // Notion Markdown Export
+        function copyTableMarkdown() {
+            let md = `## TOOL 3: Master Supplement Synergy & Timing Matrix\n\n`;
+            md += `> **Safety Warning:** Always cross-reference this matrix with your prescribing oncologist and integrative pharmacist.\n\n`;
+            md += `| Natural Compound | Primary Objective | Dosing & Form | Timing Window Protocol | Contraindications / Clearance |\n`;
+            md += `|---|---|---|---|---|\n`;
+
+            const rows = document.querySelectorAll('#supplementTableBody tr');
+            rows.forEach(r => {
+                if (r.style.display !== 'none') {
+                    const tds = r.querySelectorAll('td');
+                    if (tds.length >= 5) {
+                        md += `| ${tds[0].innerText} | ${tds[1].innerText} | ${tds[2].innerText} | ${tds[3].innerText} | ${tds[4].innerText} |\n`;
+                    }
+                }
+            });
+
+            navigator.clipboard.writeText(md).then(() => {
+                showToast('Copied Matrix for Notion!');
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
